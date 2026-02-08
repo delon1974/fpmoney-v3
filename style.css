@@ -1,0 +1,102 @@
+body { margin: 0; background: #1e1e1e; color: white; font-family: 'Microsoft YaHei', sans-serif; overflow: hidden; display: flex; height: 100vh; }
+
+/* === 布局系统 === */
+.left-panel { width: 40%; padding: 15px; background: #181818; display: flex; flex-direction: column; border-right: 1px solid #333; overflow-y: auto; z-index: 10; }
+.right-panel { width: 60%; padding: 15px; background: #222; display: flex; flex-direction: column; position: relative; }
+
+/* === 移动端适配 === */
+@media (max-width: 768px) {
+    body { flex-direction: column; overflow-y: auto; height: auto; min-height: 100vh; }
+    .left-panel { width: 100%; order: 2; height: auto; border-right: none; border-top: 1px solid #333; padding-bottom: 80px; }
+    .right-panel { width: 100%; order: 1; height: 45vh; padding: 10px; flex-shrink: 0; }
+    .screen { padding: 10px; align-items: flex-start; } 
+    .setup-card { margin-top: 20px; padding: 15px; width: 90%; }
+    .chart-box { height: 180px; } 
+    .allocation-chart-container { height: 100px; } 
+}
+
+/* === 弹窗画面 === */
+.screen { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000; z-index: 200; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; overflow-y: auto; }
+.setup-card { background: #222; padding: 30px; border-radius: 15px; border: 1px solid #444; width: 95%; max-width: 650px; text-align: center; box-shadow: 0 0 30px rgba(0,0,0,0.5); margin-bottom: 20px; }
+
+/* 输入框通用样式 */
+.setup-input { background:#111; border:1px solid #555; color:white; padding:5px; text-align:center; }
+.money-input { width:40px; background:transparent; color:#2ed573; border:none; border-bottom:1px solid #555; text-align:center; }
+.rate-input { width:30px; background:transparent; border:none; border-bottom:1px solid #555; text-align:center; }
+
+/* 头像与动画 */
+.avatar-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin: 15px 0; }
+.avatar-option { font-size: 30px; cursor: pointer; padding: 5px; border: 2px solid #333; border-radius: 50%; background: #111; transition: 0.2s; display: flex; align-items: center; justify-content: center; aspect-ratio: 1; }
+
+@keyframes walk-anim {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    25% { transform: translateY(-3px) rotate(-3deg); }
+    75% { transform: translateY(-3px) rotate(3deg); }
+}
+.avatar-option.selected { 
+    border-color: #2ed573; background: #223322; 
+    box-shadow: 0 0 10px rgba(46,213,115,0.3);
+    animation: walk-anim 0.6s infinite ease-in-out;
+}
+.p-avatar { display: inline-block; animation: walk-anim 0.8s infinite ease-in-out; font-size: 20px; }
+
+/* 目标 */
+.goal-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 10px; }
+.goal-item { background: #333; border: 1px solid #444; border-radius: 8px; padding: 5px; cursor: pointer; }
+.goal-item.picked { border-color: #f1c40f; background: #443300; }
+.goal-item span { display: block; font-size: 20px; }
+.goal-item label { display: block; font-size: 10px; color: #ccc; }
+.goal-input-box { display: none; background: #111; padding: 8px; border-radius: 5px; border: 1px solid #333; margin-top: 5px; }
+.goal-input-box.show { display: block; animation: fadeIn 0.3s; }
+
+/* 游戏内 UI */
+.player-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.player-badge { display: flex; align-items: center; gap: 8px; background: #333; padding: 4px 12px; border-radius: 20px; border: 1px solid #555; }
+.p-name { font-weight: bold; color: #2ed573; font-size: 14px; }
+
+/* 仪表盘 (4列布局) */
+.dashboard { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 5px; background: #111; padding: 10px; border-radius: 10px; border: 1px solid #333; margin-bottom: 10px; font-size: 12px; }
+.metric { display: flex; flex-direction: column; align-items: center; }
+.metric span { color: #888; font-size: 10px; }
+.metric b { font-size: 16px; color: #2ed573; }
+.metric b.negative { color: #e74c3c; }
+
+/* 策略按钮组 (可滑动) */
+.strategy-scroll-container { overflow-x: auto; white-space: nowrap; padding-bottom: 5px; margin-bottom: 10px; -webkit-overflow-scrolling: touch; }
+.strategy-scroll-container::-webkit-scrollbar { height: 4px; }
+.strategy-scroll-container::-webkit-scrollbar-thumb { background: #444; border-radius: 2px; }
+
+.strat-btn { display: inline-block; padding: 6px 12px; margin-right: 5px; border-radius: 15px; border: 1px solid transparent; font-size: 11px; cursor: pointer; color: #fff; font-weight: bold; transition: 0.2s; }
+.strat-btn:hover { transform: translateY(-2px); filter: brightness(1.2); }
+.s-1 { background: #2c3e50; border-color: #34495e; } .s-2 { background: #2980b9; border-color: #3498db; } .s-3 { background: #27ae60; border-color: #2ecc71; }
+.s-4 { background: #16a085; border-color: #1abc9c; } .s-5 { background: #f39c12; border-color: #f1c40f; color: #222; } .s-6 { background: #d35400; border-color: #e67e22; } .s-7 { background: #c0392b; border-color: #e74c3c; }
+
+.allocation-chart-container { height: 120px; width: 100%; display: flex; justify-content: center; margin-bottom: 5px; }
+
+.input-group { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-bottom: 10px; }
+.input-item { display: flex; flex-direction: column; align-items: center; background: #222; padding: 5px; border-radius: 8px; border: 1px solid #333; }
+.input-item:focus-within { border-color: #2ed573; background: #2a2a2a; }
+input[type="number"] { width: 100%; background: transparent; border: none; color: #fff; text-align: center; font-size: 14px; font-weight: bold; }
+input[type="number"]:focus { outline: none; }
+.pik-icon { width: 22px; height: 22px; margin-bottom: 2px; }
+
+#event-log { font-size:12px; color:#f1c40f; text-align:center; margin-bottom:5px; background:#222; padding:8px; border-radius:5px; min-height:35px; display:flex; align-items:center; justify-content:center; line-height:1.3; }
+
+/* 右侧面板元素 */
+.chart-box { height: 50%; background: #111; border-radius: 10px; padding: 10px; margin-bottom: 10px; border: 1px solid #333; }
+canvas#gameCanvas { flex-grow: 1; background: #181818; border-radius: 10px; width: 100%; border: 1px solid #333; min-height: 80px; }
+
+.timeline-container { position: absolute; bottom: 10px; left: 10px; right: 10px; height: 60px; background: rgba(0,0,0,0.8); border-radius: 10px; display: flex; align-items: center; padding: 0 10px; overflow-x: auto; border: 1px solid #444; }
+.t-goal { min-width: 50px; height: 45px; background: #333; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; margin-right: 15px; position: relative; border: 1px solid #555; opacity: 0.6; transition: 0.3s; flex-shrink: 0; }
+.t-goal.active { opacity: 1; border-color: #f1c40f; box-shadow: 0 0 10px gold; transform: scale(1.05); z-index: 10; background: #222; }
+.t-goal.done { background: #27ae60; border-color: #fff; opacity: 1; color: #fff; }
+.t-year-badge { position: absolute; top: -8px; left: 50%; transform: translateX(-50%); background: #000; color: #aaa; font-size: 9px; padding: 1px 4px; border-radius: 4px; border: 1px solid #555; white-space: nowrap; }
+.t-cost-badge { font-size: 9px; color: #aaa; margin-top: 2px; }
+
+.btn-main { background: #27ae60; color: white; border: none; padding: 12px; border-radius: 8px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 5px; font-size: 15px; }
+.btn-main:disabled { background: #444; color: #888; cursor: not-allowed; }
+.btn-word { background: #3498db; }
+.btn-replay { background: #e67e22; }
+.btn-rewind { background: #c0392b; font-size: 12px; padding: 8px; margin-top: 8px; }
+
+@keyframes fadeIn { from { opacity:0; transform: translateY(-5px); } to { opacity:1; transform: translateY(0); } }
